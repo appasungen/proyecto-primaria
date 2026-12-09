@@ -1,1 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7e9">
+  <title>Plant Power! — Exam Quest</title>
+  <style>
+    :root{--ink:#183b35;--muted:#55716a;--green:#28795b;--lime:#c8ed76;--cream:#fffdf4;--coral:#ff806d;--sky:#dff4ff;--sun:#ffca4b;--line:#dce7d4;--shadow:0 12px 30px #254c3517}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 5% 5%,#fdf1c8 0,transparent 23rem),radial-gradient(circle at 95% 22%,#dff4ff 0,transparent 24rem),#f6f7e9;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.55}
+    button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f19b35;outline-offset:3px}.wrap{max-width:1120px;padding:22px;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-weight:800;font-size:.92rem}.brand{display:flex;gap:9px;align-items:center}.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:white;font-size:1.3rem;box-shadow:0 4px 0 #19543f}.streak{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px}.hero{padding:34px 0 20px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:24px}.eyebrow{display:inline-block;background:#e6f4ce;color:#286343;border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:.98;letter-spacing:-.05em;margin:16px 0 12px}.hero h1 span{color:var(--green)}.hero p{font-size:1.1rem;max-width:570px;color:var(--muted);margin:0}.hero-art{background:#fff9e4;border:2px solid #f2e7bd;border-radius:32px;min-height:250px;display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#ffe28788}.hero-art:before{width:140px;height:140px;right:-30px;top:-35px}.hero-art:after{width:70px;height:70px;left:25px;bottom:15px}.hero-art svg{width:min(90%,310px);position:relative;z-index:1}.leaf-bubble{position:absolute;background:white;border-radius:14px;padding:9px 13px;font-weight:900;box-shadow:var(--shadow);z-index:2}.bubble-one{top:22px;left:22px;transform:rotate(-5deg)}.bubble-two{right:18px;bottom:22px;transform:rotate(4deg);background:#eff8dd}
+    .learn-panel{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px 24px;margin:12px 0 20px}.learn-head{display:flex;justify-content:space-between;align-items:center;gap:16px}.learn-head h2{margin:0;font-size:1.35rem}.learn-head p{margin:3px 0 0;color:var(--muted)}.goal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}.goal{background:#f5f8ee;border-radius:14px;padding:10px 12px;font-weight:700;font-size:.93rem}.goal strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.btn{border:0;border-radius:14px;padding:12px 17px;font-weight:900;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(.98)}.btn-main{background:var(--green);color:white;box-shadow:0 4px 0 #19543f}.btn-soft{background:#edf5df;color:#245a42}.btn-sun{background:var(--sun);color:#543d00;box-shadow:0 4px 0 #d9a728}.btn-coral{background:var(--coral);color:white;box-shadow:0 4px 0 #d95747}.finish{white-space:nowrap}.progress-row{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem;font-weight:800}.progress{height:11px;background:#edf2e8;border-radius:999px;overflow:hidden;flex:1}.progress>i{display:block;width:0;height:100%;background:linear-gradient(90deg,#82c85c,#f4c541);border-radius:inherit;transition:width .4s}
+    .tabs{display:flex;gap:9px;overflow:auto;padding:5px 2px 14px;scrollbar-width:thin}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;color:var(--muted);font-weight:900;white-space:nowrap}.tab[aria-selected="true"]{background:#214f3b;color:white;border-color:#214f3b;box-shadow:0 3px 0 #153a2a}.screen{display:none;animation:rise .22s ease}.screen.active{display:block}@keyframes rise{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}.section-intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:7px 2px 16px}.section-intro h2{font-size:1.75rem;margin:0}.section-intro p{margin:4px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}.card h3{margin:0 0 8px;font-size:1.22rem}.card p{margin:5px 0;color:var(--muted)}.card .tag{font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:.75rem;color:#538752}.icon-title{display:flex;align-items:center;gap:12px}.mini-art{width:46px;height:46px;flex:none;border-radius:15px;background:#eaf5dd;display:grid;place-items:center}.mini-art svg{width:32px;height:32px}.fact{background:#f4f8e9;border-left:4px solid #8cc968;border-radius:8px;padding:11px 13px;margin-top:12px;color:#315b43;font-weight:700}.diagram{background:linear-gradient(135deg,#eaf7ff,#f7f9ec);border-radius:18px;padding:12px;margin:12px 0}.diagram svg{width:100%;max-height:300px;display:block}.warmup{background:#fff2d6;color:#604814;border:1px dashed #e8bb54;border-radius:16px;padding:13px 15px;margin:12px 0 16px}.warmup b{color:#a96021}.hint{font-size:.88rem;color:#596c60}.quizbox{background:#fff;border:1px solid var(--line);border-radius:23px;padding:22px;box-shadow:var(--shadow);max-width:820px}.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-weight:900;font-size:.9rem}.qbar{height:8px;background:#edf1e8;border-radius:99px;margin:11px 0 20px;overflow:hidden}.qbar i{display:block;background:var(--coral);height:100%;transition:width .3s}.question{font-size:1.45rem;font-weight:900;line-height:1.3;margin:10px 0 16px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:2px solid #e6ece1;border-radius:15px;background:#fff;padding:13px 15px;text-align:left;font-weight:800;color:var(--ink);min-height:55px}.answer:hover{border-color:#9fce80;background:#f7fbef}.answer.correct{border-color:#4ca86c;background:#e8f7e8}.answer.wrong{border-color:#ee8a79;background:#fff0eb}.answer:disabled{cursor:default}.feedback{min-height:30px;font-weight:900;margin:12px 0;color:var(--muted)}.feedback.good{color:#267348}.feedback.bad{color:#ae4f42}.qactions{display:flex;justify-content:space-between;align-items:center;gap:10px}.score{font-weight:900;color:#4b6a58}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.match-column{display:grid;gap:8px}.match-btn{border:2px solid var(--line);border-radius:13px;padding:11px 12px;background:#fff;text-align:left;font-weight:800;color:var(--ink)}.match-btn.selected{border-color:#49a56d;background:#eef8e7}.match-btn.matched{opacity:.5;text-decoration:line-through;background:#f3f5ef}.match-btn.miss{animation:shake .2s linear 2}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.word-chip{border-radius:999px;background:#edf4e5;padding:7px 12px;font-weight:900;color:#305b41}.sequence{display:grid;gap:9px}.step{background:#f5f8ef;border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;align-items:center;gap:12px;font-weight:800}.step-num{background:#fff;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none}.step-controls{margin-left:auto;display:flex;gap:5px}.move{border:0;background:#e4eed9;border-radius:8px;padding:4px 9px;font-weight:900;color:#28583f}.footer{margin:24px 0 6px;padding:15px;color:#718078;text-align:center;font-size:.83rem}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:#214f3b;color:white;border-radius:999px;padding:11px 17px;font-weight:900;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}.big-score{text-align:center;padding:25px}.big-score .number{font-size:3.3rem;font-weight:1000;color:var(--green);line-height:1}.small-label{font-size:.82rem;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.06em}.badge{display:inline-block;background:#fff0be;color:#755207;border-radius:999px;padding:7px 12px;font-weight:900;margin:3px}.hide{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .photo-frame{margin:12px 0;background:#f1f6eb;border:1px solid #dfe9d6;border-radius:17px;overflow:hidden}.photo-frame img{display:block;width:100%;height:190px;object-fit:cover;background:#e6eddc}.photo-frame figcaption{padding:7px 10px;font-size:.74rem;line-height:1.35;color:#65796d}.photo-frame figcaption a{color:#315f48;font-weight:800}.photo-game{max-width:500px;margin:10px auto 16px}.photo-game img{height:210px}.photo-bank{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.photo-bank .photo-frame{margin:0}.photo-bank img{height:135px}.photo-bank figcaption{font-size:.7rem}.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 16px}.photo-pair .photo-frame{margin:0}.photo-pair img{height:145px}
+    @media(max-width:760px){.wrap{padding:14px}.hero{grid-template-columns:1fr;padding-top:24px}.hero-art{min-height:210px}.goal-grid{grid-template-columns:1fr 1fr}.learn-head{align-items:flex-start;flex-direction:column}.finish{width:100%}.cards{grid-template-columns:1fr}.section-intro{align-items:flex-start;flex-direction:column}.match-grid{gap:9px}.match-btn{font-size:.88rem;padding:10px 8px}.answers{grid-template-columns:1fr}.qactions{align-items:flex-start;flex-direction:column}.qactions .btn{width:100%}.photo-bank{grid-template-columns:1fr 1fr}.photo-bank img{height:125px}}
+    /* Visual language based on the reference app: graph paper, navy outlines and bright activity tiles. */
+    :root{--ink:#17233b;--muted:#52647d;--green:#3cae4b;--coral:#ff5d5d;--sky:#5ec8f2;--sun:#ffcc2e;--line:#14325c;--shadow:6px 6px 0 rgba(20,50,92,.22)}
+    body{font-family:"Trebuchet MS","Segoe UI",Verdana,system-ui,sans-serif;color:var(--ink);background:#fffaf0;line-height:1.5}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 31px,#e9f3fb 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#e9f3fb 31px 32px)}
+    .topline{position:sticky;top:0;z-index:20;width:100%;margin:0;padding:10px max(16px,calc((100vw - 1020px)/2 + 14px));background:#14325c;color:#fff;border-bottom:6px solid #ffcc2e;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1rem}
+    .brand{color:#fff}.brand-mark{background:#5ec8f2;border:2px solid #fff;border-radius:50%;box-shadow:none;width:36px;height:36px;font-weight:900}
+    .streak{background:#ffcc2e;color:#14325c;border:3px solid #fff;border-radius:10px;padding:6px 12px;font-size:1rem;font-weight:900;white-space:nowrap}
+    .wrap{max-width:1020px;padding:20px 14px 56px;margin:auto}
+    .hero{margin:3px 0 22px;background:#fff;border:4px solid #14325c;border-radius:22px;padding:16px 20px;box-shadow:8px 8px 0 #5ec8f2;gap:18px}
+    .eyebrow{background:#eaf8ff;border:2px solid #14325c;border-radius:12px;color:#14325c;padding:6px 10px;letter-spacing:.02em}
+    .hero h1{color:#14325c;letter-spacing:0;line-height:1.05;font-size:clamp(2rem,4.7vw,3.8rem)}.hero h1 span{color:#1f6fd1}
+    .hero p{font-size:clamp(1rem,2.1vw,1.18rem);line-height:1.45;color:#33445e}
+    .hero-art{border:3px solid #14325c;border-radius:18px;box-shadow:4px 4px 0 #ffcc2e;background:#eaf8ff;min-height:220px}
+    .leaf-bubble{border:2px solid #14325c;border-radius:12px;font-size:.86rem;color:#14325c}
+    .learn-panel,.card,.quizbox{background:#fff;border:4px solid #14325c;border-radius:22px;box-shadow:6px 6px 0 rgba(20,50,92,.22)}
+    .learn-panel{padding:18px 20px;margin:12px 0 20px}.learn-head h2{color:#14325c}.learn-head p,.section-intro p{color:#33445e}
+    .goal-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.goal{border:2px solid #14325c;border-radius:14px;background:#fff8dc;font-size:.94rem}.goal:nth-child(2){background:#eaf8ff}.goal:nth-child(3){background:#e5f7e7}.goal:nth-child(4){background:#f0eaff}.goal strong{text-decoration-color:#ffcc2e;text-decoration-thickness:4px;text-underline-offset:2px}
+    .btn{border:3px solid #14325c;border-radius:14px;padding:10px 16px;font-size:1rem;font-weight:900;box-shadow:4px 4px 0 #14325c;color:#14325c}.btn-main{background:#ffcc2e;color:#14325c;box-shadow:4px 4px 0 #14325c}.btn-soft{background:#5ec8f2;color:#14325c}.btn-sun{background:#ffcc2e}.btn-coral{background:#ffb0a8;color:#14325c;box-shadow:4px 4px 0 #14325c}
+    .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;padding:4px 3px 16px;overflow:visible}
+    .tab{min-height:100px;border:4px solid #14325c;border-radius:18px;padding:15px;text-align:left;white-space:normal;background:#ffe7a3;color:#14325c;font-size:1.07rem;font-weight:900;line-height:1.25;box-shadow:5px 5px 0 #14325c;transition:transform .12s,box-shadow .12s}
+    .tab:nth-child(2){background:#cfe3ff}.tab:nth-child(3){background:#c9f1ff}.tab:nth-child(4){background:#ffd6c2}.tab:nth-child(5){background:#cdf3e6}
+    .tab:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #14325c}.tab:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #14325c}
+    .tab[aria-selected="true"]{background:#14325c;color:#fff;border-color:#14325c;box-shadow:5px 5px 0 #ffcc2e}
+    .section-intro h2{color:#14325c}.section-intro h2 span{background:linear-gradient(transparent 62%,#ffcc2e 62%)}
+    .card{padding:18px;margin-bottom:16px}.card h3{color:#14325c}.card .tag{color:#1f6fd1}
+    .mini-art{border:2px solid #14325c;border-radius:12px;background:#eaf8ff}.fact{border-left:7px solid #ffcc2e;background:#fff8dc;border-radius:10px;color:#243750}.diagram{border:2px solid #14325c;border-radius:16px;background:#eaf8ff}
+    .warmup{background:#fff8dc;color:#17233b;border:3px solid #ffcc2e;border-radius:12px;padding:11px 14px}.warmup b{color:#14325c}.hint{color:#52647d}
+    .quizbox{max-width:900px;padding:20px}.qtop{color:#14325c}.qbar{height:16px;background:#e5edf6;border:2px solid #14325c;border-radius:10px}.qbar i{background:repeating-linear-gradient(45deg,#5ec8f2 0 10px,#1f6fd1 10px 20px)}.question{color:#14325c;font-size:clamp(1.2rem,3vw,1.6rem)}
+    .answers{grid-template-columns:1fr;gap:10px}.answer{border:3px solid #14325c;border-radius:14px;padding:12px 15px;font-size:1.05rem;min-height:52px;color:#17233b}.answer:hover{background:#eef7ff;border-color:#14325c}.answer.correct{background:#d7f5da;border-color:#3cae4b}.answer.wrong{background:#ffe0dd;border-color:#ff5d5d}
+    .feedback.good{color:#23823a}.feedback.bad{color:#d24444}.match-btn,.step{border:3px solid #14325c;border-radius:14px;background:#fff;color:#17233b}.match-btn.selected{background:#14325c;color:#fff}.match-btn.matched{background:#e8f8ea;border-color:#3cae4b}.word-chip{border:2px solid #14325c;border-radius:30px;background:#ffcc2e;color:#14325c}.step{background:#fff;border-style:dashed}.step-num{background:#3cae4b;color:#fff;border:2px solid #14325c}.move{background:#5ec8f2;border:2px solid #14325c;border-radius:8px;color:#14325c}
+    .photo-frame{border:3px solid #14325c;border-radius:14px;background:#fff}.photo-frame figcaption{font-size:.76rem;color:#52647d}.photo-frame figcaption a{color:#14325c}.photo-game{max-width:480px}.photo-game img{height:190px}.photo-bank img{height:120px}.photo-pair img{height:130px}.theory-photo{max-width:520px;margin:12px auto}.theory-photo-pair .user-diagram img{height:auto;max-height:250px;object-fit:contain;background:#fff}.theory-photo-pair .user-diagram figcaption{text-align:center}
+    .progress{height:16px;background:#e5edf6;border:2px solid #14325c}.progress>i{background:repeating-linear-gradient(45deg,#5ec8f2 0 10px,#1f6fd1 10px 20px)}
+    .badge{border:2px solid #14325c;border-radius:12px;background:#ffcc2e;color:#14325c}.footer{color:#52647d}
+    @media(max-width:760px){.wrap{padding:14px 12px 40px}.hero{grid-template-columns:1fr;padding:14px}.goal-grid{grid-template-columns:1fr 1fr}.learn-head{align-items:flex-start;flex-direction:column}.finish{width:100%}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tab{min-height:92px;padding:12px;font-size:1rem}.photo-bank{grid-template-columns:1fr 1fr}.photo-bank img{height:115px}.photo-pair{grid-template-columns:1fr 1fr}.qactions{align-items:flex-start;flex-direction:column}.qactions .btn{width:100%}}
+    @media(max-width:430px){.topline{padding:9px 10px}.brand{font-size:.86rem}.brand-mark{width:30px;height:30px}.streak{font-size:.83rem;padding:5px 8px}.goal-grid{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}}
+
+    .exercise-list{display:grid;gap:12px}.exercise-row{background:#fff;border:3px solid #14325c;border-radius:14px;padding:13px}.exercise-row label{display:block;font-weight:900;color:#14325c;margin-bottom:8px}.exercise-row input{width:100%;max-width:560px;border:2px solid #9db1cb;border-radius:10px;padding:10px 12px;font:inherit}.exercise-row select{border:2px solid #14325c;border-radius:10px;background:#fff;padding:8px 10px;font:inherit;font-weight:800}.exercise-row .feedback{margin:5px 0 0}.odd-row{border:3px solid #14325c;border-radius:15px;background:#fff;padding:14px;margin:12px 0}.odd-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.odd-choice{background:#fff;border:2px solid #14325c;border-radius:999px;padding:8px 13px;font-weight:900;color:#14325c}.odd-choice.selected{background:#ffcc2e}.odd-choice.correct{background:#d7f5da;border-color:#3cae4b}.odd-choice.wrong{background:#ffe0dd;border-color:#ff5d5d}.flower-label-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.flower-svg{width:100%;max-width:520px;display:block;margin:auto}.label-marker{fill:#ffcc2e;stroke:#14325c;stroke-width:3}.label-number{font-size:17px;font-weight:900;fill:#14325c;text-anchor:middle;dominant-baseline:middle}.example-visual{max-width:360px;margin:10px auto}@media(max-width:760px){.flower-label-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="topline"><div class="brand"><div class="brand-mark" aria-hidden="true">P</div><span>PLANT POWER! <span class="hint">&middot; EXAM QUEST</span></span></div><div class="streak" id="stars">POINTS 0</div></header>
+  <div class="wrap">
+    <header class="hero">
+      <div><span class="eyebrow">Natural Science · Unit 2</span><h1>Ready to grow<br>your <span>plant power?</span></h1><p>Learn the key ideas, then play your way to exam confidence. Small steps, big roots!</p></div>
+      <div class="hero-art" aria-label="A cheerful plant growing in a pot">
+        <span class="leaf-bubble bubble-one">GROW!</span><span class="leaf-bubble bubble-two">YOU CAN DO IT</span>
+        <svg viewBox="0 0 300 230" role="img" aria-label="Plant with leaves, stem and roots">
+          <ellipse cx="152" cy="203" rx="99" ry="13" fill="#d9e8c1"/>
+          <path d="M91 135h122l-14 66h-94z" fill="#e58b65" stroke="#9b543c" stroke-width="5"/><path d="M83 135h138v19H83z" fill="#f2ac7a" stroke="#9b543c" stroke-width="5"/>
+          <path d="M152 139V75" stroke="#278157" stroke-width="10" stroke-linecap="round"/>
+          <path d="M151 99C109 62 68 78 73 104c23 16 48 16 78-5" fill="#7bc96b" stroke="#28795b" stroke-width="4"/><path d="M153 83c11-40 50-54 70-35-3 29-24 47-66 44" fill="#a4d977" stroke="#28795b" stroke-width="4"/>
+          <path d="M151 141c-3 18-21 25-27 44m28-44c10 14 29 18 37 40m-41-34c-14 7-26 8-37 23" fill="none" stroke="#f9e3be" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="48" cy="48" r="17" fill="#ffcb4d"/><path d="M47 19v-8m0 73v-8M18 48h-8m76 0h-8M27 27l-6-6m54 54-6-6m0-42 6-6M21 75l6-6" stroke="#edac36" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <section class="learn-panel" aria-labelledby="learn-title">
+      <div class="learn-head"><div><h2 id="learn-title">What you should learn</h2><p>Use your notes to learn these exam ideas.</p></div><button class="btn btn-main finish" id="finishBtn" type="button">Finish topic</button></div>
+      <div class="goal-grid">
+        <div class="goal"><strong>Identify roots, stems, leaves and flowers.</strong></div>
+        <div class="goal"><strong>Describe</strong> plant parts and their jobs.</div>
+        <div class="goal"><strong>Explain photosynthesis</strong> and raw sap.</div>
+        <div class="goal"><strong>Remember</strong> seeds, mosses and flower parts.</div>
+      </div>
+      <div class="progress-row"><span id="progressText">Your study progress: 0%</span><div class="progress"><i id="progressBar"></i></div></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Study and games">
+      <button class="tab" role="tab" aria-selected="true" data-screen="learn">1. Learn the topic</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="who">2. Who am I?</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="match">3. Match the parts</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="odd">4. Odd one out</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="quick">5. Quick questions</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="words">6. Unscramble words</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="flower">7. Label the flower</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="quiz">8. Quick quiz</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="lab">9. Sap journey</button>
+      <button class="tab" role="tab" aria-selected="false" data-screen="exam">10. Exam practice</button>
+    </nav>
+
+    <main>
+      <section class="screen active" id="learn" role="tabpanel">
+        <div class="section-intro"><div><h2>First, let's learn</h2><p>Read the cards and explore the plant diagram.</p></div><span class="badge">Study tip: say each idea aloud</span></div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon-title"><div class="mini-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5v12M20 17c-9-9-16-2-12 5 5 3 10 1 12-4m0-2c2-9 10-10 14-4-1 6-7 9-14 7" fill="#91cf70" stroke="#28795b" stroke-width="2"/><path d="M20 17v17m0-5-7 7m7-5 8 6m-8-10-10 3" fill="none" stroke="#8d5b39" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="tag">01 · Plant parts</div><h3>Roots and stems</h3></div></div>
+            <p><b>Roots</b> anchor the plant, absorb water and mineral salts from the soil, and can store food.</p><p><b>Stems</b> support the plant and carry raw sap to its parts.</p>
+            <div class="fact">Raw sap = water + mineral salts.</div>
+            <div class="fact">Herbaceous stems are thin, green, soft and flexible. Woody stems are thick and hard.</div>
+            <div class="photo-pair theory-photo-pair" id="rootsStemsTheoryPhotos" aria-label="Real photographs of roots and stems"></div>
+            <div class="warmup"><b>Example to think about:</b> A carrot has one thick main root. What might a small flower have underground? <span class="hint">Think about the root drawings in your notes.</span></div>
+          </article>
+          <article class="card">
+            <div class="icon-title"><div class="mini-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 24c1-13 22-20 27-12 0 10-14 20-27 12Z" fill="#a5d97b" stroke="#28795b" stroke-width="2"/><path d="m9 24 20-12m-12 8 1 8m5-12 2 7" stroke="#28795b" stroke-width="1.7"/></svg></div><div><div class="tag">02 · Leaves</div><h3>Leaves make food</h3></div></div>
+            <p>A leaf has two parts: the <b>blade</b> and the <b>petiole</b>. Leaves make food using sunlight.</p>
+            <div class="diagram"><svg viewBox="0 0 440 150" role="img" aria-label="Leaf with blade and petiole labelled"><path d="M146 91C92 29 38 60 59 107c23 32 68 31 101-3" fill="#a5d97b" stroke="#28795b" stroke-width="4"/><path d="m69 103 76-25M104 91l2 20m14-26 8 16" stroke="#28795b" stroke-width="2"/><path d="M143 91 205 73" stroke="#28795b" stroke-width="9" stroke-linecap="round"/><path d="M112 30v28m126 1-46 19m-31 10 30 17" stroke="#35584d" stroke-width="2"/><text x="64" y="24" font-size="17" font-weight="bold" fill="#183b35">blade</text><text x="244" y="53" font-size="17" font-weight="bold" fill="#183b35">petiole</text><text x="244" y="113" font-size="14" fill="#55716a">The petiole joins the blade to the stem.</text></svg></div>
+            <div class="theory-photo" id="leavesTheoryPhotos" aria-label="Real photograph of a leaf"></div>
+            <div class="warmup"><b>Example to think about:</b> Point to the wide, flat part of a leaf in the drawing. What is its name?</div>
+          </article>
+          <article class="card">
+            <div class="icon-title"><div class="mini-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 17c-9-11-18 0-7 6-10 5 1 15 7 6 6 9 17-1 7-6 11-6 2-17-7-6Z" fill="#ff9e9a" stroke="#bb575d" stroke-width="2"/><circle cx="20" cy="25" r="4" fill="#ffcc4c"/></svg></div><div><div class="tag">03 · Flowers</div><h3>Flower parts</h3></div></div>
+            <p><b>Stamens</b> are the male part of a flower and produce pollen. The <b>pistil</b> includes the ovary. The ovary can become a fruit with seeds inside.</p>
+            <p>The <b>corolla</b> is the group of coloured petals. The other label to remember is <b>sepals</b>.</p>
+            <div class="diagram"><svg viewBox="0 0 440 200" role="img" aria-label="Simple flower diagram with pistil, stamens, petals and sepals labelled"><g fill="#ffb0a7" stroke="#c55f5b" stroke-width="3"><ellipse cx="215" cy="55" rx="22" ry="42"/><ellipse cx="215" cy="55" rx="22" ry="42" transform="rotate(60 215 100)"/><ellipse cx="215" cy="55" rx="22" ry="42" transform="rotate(120 215 100)"/></g><path d="M215 79v57" stroke="#347a52" stroke-width="7"/><path d="M187 133q28 25 56 0" fill="#77b65c" stroke="#28795b" stroke-width="3"/><path d="M189 105v-25m52 25V80" stroke="#35714e" stroke-width="4"/><circle cx="189" cy="77" r="5" fill="#f5c64c"/><circle cx="241" cy="77" r="5" fill="#f5c64c"/><circle cx="215" cy="82" r="7" fill="#8d5c9d"/><path d="M83 88 189 77m58 0 58-26M137 187 198 139m-8-112 25 55" stroke="#183b35" stroke-width="2"/><text x="13" y="88" font-size="15" font-weight="bold" fill="#183b35">stamens</text><text x="97" y="193" font-size="15" font-weight="bold" fill="#183b35">sepals</text><text x="149" y="17" font-size="15" font-weight="bold" fill="#183b35">pistil</text><text x="310" y="39" font-size="15" font-weight="bold" fill="#183b35">petals (corolla)</text></svg></div>
+            <div class="photo-pair theory-photo-pair" id="flowerTheoryPhotos" aria-label="Flower photographs and diagrams from the study material"><figure class="photo-frame user-diagram"><img src="https://chatgpt.com/api/library/files/libfile_9a17792395dc8191af9b951badc70c2b/download" alt="Common flower parts diagram from the material you sent" loading="lazy"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_9a17792395dc8191af9b951badc70c2b&amp;account_id=personal" target="_blank" rel="noopener">Open the original common flower parts diagram</a></figcaption></figure><figure class="photo-frame user-diagram"><img src="https://chatgpt.com/api/library/files/libfile_e7b9343f51348191b14ab16cd39b4286/download" alt="Flower reproductive system diagram from the material you sent" loading="lazy"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_e7b9343f51348191b14ab16cd39b4286&amp;account_id=personal" target="_blank" rel="noopener">Open the original flower reproductive system diagram</a></figcaption></figure></div>
+            <div class="theory-photo" id="flowerPhoto" aria-label="Real flower photograph"></div>
+            <div class="warmup"><b>Example to think about:</b> Find the flower part that makes pollen. Look at the labels before you answer.</div>
+          </article>
+          <article class="card">
+            <div class="icon-title"><div class="mini-art" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="10" r="7" fill="#ffca4b"/><path d="M20 1v-1m0 20v-1M11 10h-2m22 0h-2m-15-6-2-2m16 16-2-2m0-12 2-2M12 18l2-2" stroke="#e8a82b" stroke-width="2"/><path d="M20 18v18" stroke="#28795b" stroke-width="3"/><path d="M20 25c-12-9-17 1-3 6m3-8c8-9 16-3 4 5" fill="#92cf70" stroke="#28795b" stroke-width="2"/></svg></div><div><div class="tag">04 · Photosynthesis</div><h3>A plant makes its own food</h3></div></div>
+            <p>In the leaves, plants use <b>sunlight</b>, <b>carbon dioxide</b> and <b>raw sap</b> to make food. They release <b>oxygen</b> into the air.</p>
+            <div class="diagram"><svg viewBox="0 0 560 205" role="img" aria-label="Photosynthesis inputs and outputs"><rect x="196" y="49" width="168" height="104" rx="48" fill="#dff0bd" stroke="#74ad52" stroke-width="4"/><path d="M220 107q51-64 110-15-46 66-110 15Z" fill="#9dd46e" stroke="#28795b" stroke-width="3"/><path d="m225 107 88-16m-58 10 3 20m27-26 6 19" stroke="#28795b" stroke-width="2"/><text x="214" y="176" font-size="16" font-weight="bold" fill="#183b35">LEAF</text><path d="M84 67h99m192 0h103m-394 83h99m192 0h103" stroke="#46775c" stroke-width="3" marker-end="url(#arrow)"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#46775c"/></marker></defs><text x="8" y="59" font-size="14" font-weight="bold" fill="#183b35">SUNLIGHT</text><text x="7" y="82" font-size="14" fill="#55716a">energy</text><text x="388" y="59" font-size="14" font-weight="bold" fill="#183b35">CARBON DIOXIDE</text><text x="10" y="144" font-size="14" font-weight="bold" fill="#183b35">RAW SAP</text><text x="7" y="165" font-size="13" fill="#55716a">water + mineral salts</text><text x="400" y="144" font-size="14" font-weight="bold" fill="#183b35">FOOD + OXYGEN</text><text x="400" y="165" font-size="13" fill="#55716a">released into the air</text></svg></div>
+            <div class="theory-photo" id="photosynthesisPhoto" aria-label="Real photograph related to leaves"></div>
+            <div class="fact">Journey: roots absorb water + mineral salts → raw sap travels up the stem → leaves use it to make food.</div>
+            <div class="warmup"><b>Example to think about:</b> A leaf is in the sunlight. Which gas from the air does it also need?</div>
+          </article>
+          <article class="card">
+            <div class="icon-title"><div class="mini-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 30c2-12 11-17 25-17-2 12-10 19-25 17Z" fill="#75b95e" stroke="#28795b" stroke-width="2"/><path d="M9 29 26 16" stroke="#28795b" stroke-width="2"/><circle cx="30" cy="30" r="4" fill="#e98d43"/><circle cx="18" cy="34" r="3" fill="#f4c24e"/></svg></div><div><div class="tag">05 · Plant groups</div><h3>Seeds or no seeds?</h3></div></div>
+            <p>Plants with seeds include <b>flowering plants</b> and <b>conifers</b>. Mosses are small and simple, live in damp places and have no seeds. Mosses absorb water through their whole surface.</p>
+            <div class="fact">Remember: mosses and ferns do not make seeds; conifers and flowering plants do.</div>
+            <div class="photo-pair theory-photo-pair" id="plantGroupsTheoryPhotos" aria-label="Real photographs of moss and a conifer"></div>
+            <div class="warmup"><b>Example to think about:</b> A moss grows on a damp wall and has no seeds. Which group of plants has seeds: mosses or conifers?</div>
+          </article>
+          <article class="card">
+            <div class="icon-title"><div class="mini-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4c-9 0-14 6-14 13 0 9 14 19 14 19s14-10 14-19C34 10 29 4 20 4Z" fill="#f5b64d" stroke="#b8792a" stroke-width="2"/><path d="M14 15h12m-10 6h8" stroke="#fff2bd" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="tag">06 · New words</div><h3>Exam word bank</h3></div></div>
+            <div class="word-bank"><span class="word-chip">roots</span><span class="word-chip">stem</span><span class="word-chip">leaf</span><span class="word-chip">flower</span><span class="word-chip">seed</span><span class="word-chip">fruit</span><span class="word-chip">pollen</span><span class="word-chip">moss</span><span class="word-chip">corolla</span><span class="word-chip">stamens</span><span class="word-chip">blade</span><span class="word-chip">petiole</span><span class="word-chip">raw sap</span><span class="word-chip">oxygen</span></div>
+            <div class="warmup"><b>Example to think about:</b> Look at the word <i>roots</i>. Say it aloud, then point to the part of a plant that grows in the soil.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="quiz" role="tabpanel">
+        <div class="section-intro"><div><h2>Quick quiz</h2><p>Choose an answer. Keep going until the last question!</p></div><span class="badge">Earn 10 points for each right answer</span></div>
+        <div class="warmup"><b>Try this example first:</b> A plant is held firmly in the soil by its underground parts. Think which plant part does this job. <span class="hint">Now you're ready for a new question!</span></div><div class="example-visual" id="quizExamplePhoto"></div>
+        <div class="quizbox" id="quizBox"></div>
+      </section>
+
+      <section class="screen" id="match" role="tabpanel">
+        <div class="section-intro"><div><h2>Match it!</h2><p>Pick one plant part on the left, then its job on the right.</p></div><span class="badge"> 5 pairs - 10 points each</span></div>
+        <div class="warmup"><b>Example to try:</b> Connect a part of a flower with the clue “It produces pollen.” <span class="hint">Use the word bank below to remind yourself.</span></div><div class="example-visual" id="matchExamplePhoto"></div>
+        <div class="card"><div class="photo-bank" id="photoBank" aria-label="Real plant photographs for visual clues"></div><div class="word-bank"><span class="word-chip">roots</span><span class="word-chip">stem</span><span class="word-chip">leaves</span><span class="word-chip">stamens</span><span class="word-chip">ovary</span></div><div class="match-grid"><div class="match-column" id="matchLeft"></div><div class="match-column" id="matchRight"></div></div><p class="feedback" id="matchFeedback" aria-live="polite"></p><button class="btn btn-soft" id="matchReset" type="button">Start again</button></div>
+      </section>
+
+      <section class="screen" id="who" role="tabpanel">
+        <div class="section-intro"><div><h2>Who am I?</h2><p>Read each clue and write the plant word, just like exercise A.</p></div><span class="badge">Use the word bank</span></div>
+        <div class="warmup"><b>Example:</b> Water and mineral salts travel together from the roots to the leaves. What is this mixture called? This example is not one of the questions below.</div><div class="example-visual" id="whoExamplePhoto"></div>
+        <div class="card"><div class="word-bank"><span class="word-chip">photosynthesis</span><span class="word-chip">moss</span><span class="word-chip">roots</span><span class="word-chip">corolla</span><span class="word-chip">fruit</span><span class="word-chip">stamens</span></div><div class="exercise-list" id="whoList"></div><p class="feedback" id="whoSummary" aria-live="polite"></p><button class="btn btn-main" id="checkWho" type="button">Check my answers</button></div>
+      </section>
+
+      <section class="screen" id="odd" role="tabpanel">
+        <div class="section-intro"><div><h2>Odd one out</h2><p>Choose the word that does not belong in each row, as in exercise C.</p></div><span class="badge">4 rows</span></div>
+        <div class="warmup"><b>Example:</b> petals · stamens · pistil · roots. Three are flower parts; one is a different plant part. Use that idea to find each odd word.</div><div class="example-visual" id="oddExamplePhoto"></div>
+        <div class="card"><div id="oddList"></div><p class="feedback" id="oddSummary" aria-live="polite"></p><button class="btn btn-main" id="checkOdd" type="button">Check the odd words</button></div>
+      </section>
+
+      <section class="screen" id="quick" role="tabpanel">
+        <div class="section-intro"><div><h2>Quick questions</h2><p>Write a short answer in English, like exercise F.</p></div><span class="badge">Answer in a short sentence</span></div>
+        <div class="warmup"><b>Example:</b> What do stamens produce? A short answer is enough. This is a different question from the five below.</div><div class="example-visual" id="quickExamplePhoto"></div>
+        <div class="card"><div class="exercise-list" id="quickList"></div><p class="feedback" id="quickSummary" aria-live="polite"></p><button class="btn btn-main" id="checkQuick" type="button">Check my answers</button></div>
+      </section>
+
+      <section class="screen" id="words" role="tabpanel">
+        <div class="section-intro"><div><h2>Unscramble the words</h2><p>Use the Spanish clue, just like exercise G.</p></div><span class="badge">6 plant words</span></div>
+        <div class="warmup"><b>Example:</b> <b>war sap</b> (savia bruta) → write the English words in the correct order. This example is not in the activity.</div><div class="example-visual" id="wordsExamplePhoto"></div>
+        <div class="card"><div class="exercise-list" id="wordsList"></div><p class="feedback" id="wordsSummary" aria-live="polite"></p><button class="btn btn-main" id="checkWords" type="button">Check the words</button></div>
+      </section>
+
+      <section class="screen" id="flower" role="tabpanel">
+        <div class="section-intro"><div><h2>Draw and label the flower</h2><p>Choose the correct name for each numbered part, like exercise H.</p></div><span class="badge">4 labels</span></div>
+        <div class="warmup"><b>Example:</b> On a leaf, the long stalk that joins the blade to the stem is called the petiole. This example uses a different plant part.</div><div class="example-visual" id="flowerExamplePhoto"></div>
+        <div class="card"><div class="flower-label-grid">
+          <svg class="flower-svg" viewBox="0 0 360 310" role="img" aria-label="Flower diagram with four numbered parts to label">
+            <g fill="#ffb0a8" stroke="#14325c" stroke-width="3"><ellipse cx="180" cy="82" rx="25" ry="48"/><ellipse cx="180" cy="82" rx="25" ry="48" transform="rotate(72 180 130)"/><ellipse cx="180" cy="82" rx="25" ry="48" transform="rotate(144 180 130)"/><ellipse cx="180" cy="82" rx="25" ry="48" transform="rotate(216 180 130)"/><ellipse cx="180" cy="82" rx="25" ry="48" transform="rotate(288 180 130)"/></g>
+            <path d="M180 104v114" stroke="#3cae4b" stroke-width="8" stroke-linecap="round"/><path d="M180 209q-37 34-56 5m56-5q37 34 56 5" fill="#74c75d" stroke="#14325c" stroke-width="3"/>
+            <path d="M151 132v-46m58 46V86" stroke="#1f6b3f" stroke-width="5"/><circle cx="151" cy="82" r="7" fill="#ffcc2e" stroke="#14325c" stroke-width="2"/><circle cx="209" cy="82" r="7" fill="#ffcc2e" stroke="#14325c" stroke-width="2"/><path d="M180 106v-49" stroke="#7f54a5" stroke-width="5"/><circle cx="180" cy="54" r="8" fill="#7f54a5" stroke="#14325c" stroke-width="2"/><path d="M180 218v70" stroke="#3cae4b" stroke-width="9"/>
+            <path d="M151 82 63 44M180 54 169 31M236 78 276 59M236 134 276 134" stroke="#14325c" stroke-width="2"/>
+            <circle class="label-marker" cx="48" cy="36" r="15"/><text class="label-number" x="48" y="36">1</text><circle class="label-marker" cx="169" cy="18" r="15"/><text class="label-number" x="169" y="18">2</text><circle class="label-marker" cx="292" cy="59" r="15"/><text class="label-number" x="292" y="59">3</text><circle class="label-marker" cx="292" cy="134" r="15"/><text class="label-number" x="292" y="134">4</text>
+          </svg>
+          <div class="exercise-list" id="flowerList"></div>
+        </div><p class="feedback" id="flowerSummary" aria-live="polite"></p><button class="btn btn-main" id="checkFlower" type="button">Check the labels</button></div>
+      </section>
+
+      <section class="screen" id="lab" role="tabpanel">
+        <div class="section-intro"><div><h2>Sap journey lab</h2><p>Put the steps in the right order. Move each card up or down.</p></div><span class="badge">Get the journey right for 30 points</span></div>
+        <div class="warmup"><b>Example to try:</b> If water starts in the soil, should it reach the leaves before or after it enters the roots? Use that clue to order the journey.</div>
+        <div class="card"><div class="photo-pair" id="sapPhotos" aria-label="Real photos of roots and leaves"></div><div class="sequence" id="sequence"></div><p class="feedback" id="seqFeedback" aria-live="polite"></p><div class="qactions"><button class="btn btn-soft" id="mixSequence" type="button">Mix the steps</button><button class="btn btn-main" id="checkSequence" type="button">Check my order</button></div></div>
+      </section>
+
+      <section class="screen" id="exam" role="tabpanel">
+        <div class="section-intro"><div><h2>Exam challenge</h2><p>A mini exam with questions from the revision sheet.</p></div><span class="badge">No rush — read each question carefully</span></div>
+        <div class="warmup"><b>Before you start:</b> Read each question, cross out the answers that do not fit, and choose the best one. <span class="hint">You can do this!</span></div>
+        <div class="quizbox" id="examBox"></div>
+      </section>
+    </main>
+    <footer class="footer">Made for curious plant scientists &middot; Original illustrations: EduGestor &middot; 2026 &middot; Real photos load from Wikimedia Commons (internet connection needed).</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+    const plantPhotos={
+      roots:{name:"Roots",src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Root_system-7.jpg/960px-Root_system-7.jpg",page:"https://commons.wikimedia.org/wiki/File:Root_system-7.jpg",author:"S.K. Gawali",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",alt:"A young plant with its roots exposed"},
+      stem:{name:"Stem",src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Plant_stem.jpg/960px-Plant_stem.jpg",page:"https://commons.wikimedia.org/wiki/File:Plant_stem.jpg",author:"Guru_Ethic",license:"CC0 1.0",licenseUrl:"https://creativecommons.org/publicdomain/zero/1.0/",alt:"A close photograph of a green plant stem"},
+      leaves:{name:"Leaf",src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Salix_arbuscula_Leaf_petiole.JPG/960px-Salix_arbuscula_Leaf_petiole.JPG",page:"https://commons.wikimedia.org/wiki/File:Salix_arbuscula_Leaf_petiole.JPG",author:"Robert Matthews",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/",alt:"A real leaf with its petiole visible"},
+      flower:{name:"Flower",src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Mimosa_flower_macro_closeup_stamens_Owalla_Osun.jpg/960px-Mimosa_flower_macro_closeup_stamens_Owalla_Osun.jpg",page:"https://commons.wikimedia.org/wiki/File:Mimosa_flower_macro_closeup_stamens_Owalla_Osun.jpg",author:"Jevuniverse",license:"CC BY 4.0",licenseUrl:"https://creativecommons.org/licenses/by/4.0/",alt:"A close-up photograph of a pink flower and its stamens"},
+      moss:{name:"Moss",src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Green_close_up_moss.jpg/960px-Green_close_up_moss.jpg",page:"https://commons.wikimedia.org/wiki/File:Green_close_up_moss.jpg",author:"Ivanw640",license:"CC BY 4.0",licenseUrl:"https://creativecommons.org/licenses/by/4.0/",alt:"Green moss growing closely together"},
+      conifer:{name:"Conifer cone",src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Pine_cone_on_pine_tree.jpg/960px-Pine_cone_on_pine_tree.jpg",page:"https://commons.wikimedia.org/wiki/File:Pine_cone_on_pine_tree.jpg",author:"Arjun",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/",alt:"A pine cone on a conifer tree"},
+      fruit:{name:"Fruit",src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Gala_13.01.2013_13-47-54.jpg/960px-Gala_13.01.2013_13-47-54.jpg",page:"https://commons.wikimedia.org/wiki/File:Gala_13.01.2013_13-47-54.jpg",author:"Dirk Ingo Franke",license:"CC0 1.0",licenseUrl:"https://creativecommons.org/publicdomain/zero/1.0/",alt:"A Gala apple cut in half with seeds visible"}
+    };
+    function photoHTML(key,extraClass=""){const p=plantPhotos[key];return `<figure class="photo-frame ${extraClass}"><img src="${p.src}" alt="${p.alt}" loading="lazy"><figcaption>Photo: <a href="${p.page}" target="_blank" rel="noopener">${p.author}</a> / Wikimedia Commons - <a href="${p.licenseUrl}" target="_blank" rel="noopener">${p.license}</a></figcaption></figure>`}
+    $("#rootsStemsTheoryPhotos").innerHTML=photoHTML("roots")+photoHTML("stem");
+    $("#leavesTheoryPhotos").innerHTML=photoHTML("leaves");
+    $("#flowerPhoto").innerHTML=photoHTML("flower");
+    $("#photosynthesisPhoto").innerHTML=photoHTML("leaves");
+    $("#plantGroupsTheoryPhotos").innerHTML=photoHTML("moss")+photoHTML("conifer");
+    const quizPhotoKeys=["roots","stem","leaves","flower","flower","fruit","leaves","leaves","stem","moss"];
+    const examPhotoKeys=["flower","roots","conifer","fruit","leaves","flower","moss","stem","leaves","leaves","roots","leaves"];
+    const quizQuestions=[
+      {q:"Which plant part absorbs water and mineral salts from the soil?",a:["Roots","Petals","Leaves","Seeds"],c:0},
+      {q:"What does the stem do?",a:["Makes pollen","Supports the plant and carries raw sap","Absorbs sunlight only","Turns into a seed"],c:1},
+      {q:"What are the two parts of a leaf?",a:["Root and stem","Blade and petiole","Petals and sepals","Ovary and pistil"],c:1},
+      {q:"What do stamens produce?",a:["Pollen","Raw sap","Fruit","Oxygen only"],c:0},
+      {q:"What is the corolla?",a:["All the roots","The group of coloured petals","The hard stem","A type of seed"],c:1},
+      {q:"What can the ovary become?",a:["A fruit with seeds","A woody stem","The petiole","Raw sap"],c:0},
+      {q:"What do leaves use to make food?",a:["Sunlight","Only mineral salts","Pollen","Soil"],c:0},
+      {q:"Which gas do plants release when they make food?",a:["Carbon dioxide","Oxygen","Water vapour only","Pollen"],c:1},
+      {q:"Which stem is thin, green, soft and flexible?",a:["A woody stem","A herbaceous stem","A root","A petiole"],c:1},
+      {q:"How do mosses absorb water?",a:["Through their whole surface","Through flowers","Through seeds","Through the fruit"],c:0}
+    ];
+    const examQuestions=[
+      {q:"What is the male part of a flower called?",a:["Pistil","Stamens","Corolla","Ovary"],c:1},
+      {q:"What is raw sap made of?",a:["Water and mineral salts","Carbon dioxide and oxygen","Pollen and seeds","Food and petals"],c:0},
+      {q:"Which two groups of plants have seeds?",a:["Mosses and ferns","Flowering plants and conifers","Ferns and mosses","Mosses and conifers"],c:1},
+      {q:"What happens to the ovary?",a:["It becomes a fruit with seeds","It becomes a leaf","It produces raw sap","It anchors the plant"],c:0},
+      {q:"Which part of the leaf joins the blade to the stem?",a:["Petiole","Pistil","Sepal","Root"],c:0},
+      {q:"Which one does not belong with roots, stem and leaves?",a:["Pollen","Stem","Roots","Leaves"],c:0},
+      {q:"What kind of places do mosses live in?",a:["Damp places","Very dry deserts only","Inside fruits","On petals only"],c:0},
+      {q:"A woody stem is usually…",a:["thick and hard","thin and soft","green and flexible","a group of petals"],c:0},
+      {q:"Which gas from the air do leaves use in photosynthesis?",a:["Carbon dioxide","Oxygen","Pollen","Raw sap"],c:0},
+      {q:"What is the blade?",a:["The wide part of a leaf","The male flower part","A root that stores food","The group of petals"],c:0},
+      {q:"How do roots help a plant?",a:["They anchor it and absorb water","They produce pollen","They release oxygen","They become the corolla"],c:0},
+      {q:"What is photosynthesis?",a:["The process plants use to make food in leaves","The way roots anchor a plant","A group of petals","A kind of stem"],c:0}
+    ];
+    let points=Number(localStorage.getItem("plantQuestPoints")||0),learned=false,quizState=null,examState=null,matchChoice=null,matched=new Set();
+
+    function savePoints(n){points+=n;localStorage.setItem("plantQuestPoints",points);updateStats()}
+    function updateStats(){$("#stars").textContent="POINTS "+points;const done=(learned?1:0)+(Number(localStorage.getItem("plantQuestQuiz")||0)?1:0)+(localStorage.getItem("plantQuestMatch")==="yes"?1:0)+(localStorage.getItem("plantQuestSap")==="yes"?1:0)+(Number(localStorage.getItem("plantQuestExam")||0)?1:0)+["who","odd","quick","words","flower"].filter(k=>localStorage.getItem("plantQuestActivity_"+k)==="yes").length;const pct=Math.min(100,Math.round(done*10));$("#progressText").textContent="Your study progress: "+pct+"%";$("#progressBar").style.width=pct+"%"}
+    function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2100)}
+    function showScreen(id){$$(".screen").forEach(s=>s.classList.toggle("active",s.id===id));$$(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.screen===id)));if(id==="quiz"&&!quizState)renderQuiz("quiz");if(id==="exam"&&!examState)renderQuiz("exam");window.scrollTo({top:0,behavior:"smooth"})}
+    $$(".tab").forEach(t=>t.addEventListener("click",()=>showScreen(t.dataset.screen)));
+    $("#finishBtn").addEventListener("click",()=>{learned=true;localStorage.setItem("plantQuestLearned","yes");updateStats();const pct=Number($("#progressText").textContent.match(/\d+/)[0]);if(pct<100){toast("Read the cards and play the games to complete your topic!");showScreen("learn")}else{toast("Topic complete — you're ready to grow!");$("#finishBtn").textContent="Topic completed ✓"}});
+    function renderQuiz(which){const isExam=which==="exam",box=$(isExam?"#examBox":"#quizBox"),qs=isExam?examQuestions:quizQuestions;let state=isExam?examState:quizState;if(!state)state={i:0,score:0,answered:false,questions:[...qs].sort(()=>Math.random()-.5)};if(isExam)examState=state;else quizState=state;
+      if(state.i>=state.questions.length){box.innerHTML=`<div class="big-score"><div class="small-label">${isExam?"Exam challenge":"Quick quiz"} complete</div><div class="number">${state.score}/${state.questions.length}</div><p>${state.score>=Math.ceil(state.questions.length*.75)?"Brilliant work! Your plant knowledge is growing strong.":"Good effort! Read the learning cards once more and have another go."}</p><button class="btn btn-main" id="again">Play again</button></div>`;$("#again").onclick=()=>{if(isExam){examState=null;localStorage.setItem("plantQuestExam","1");renderQuiz("exam")}else{quizState=null;localStorage.setItem("plantQuestQuiz","1");renderQuiz("quiz")}updateStats()};if(isExam)localStorage.setItem("plantQuestExam","1");else localStorage.setItem("plantQuestQuiz","1");updateStats();return}
+      const item=state.questions[state.i];box.innerHTML=`<div class="qtop"><span>Question ${state.i+1} of ${state.questions.length}</span><span>Score: ${state.score}</span></div><div class="qbar"><i style="width:${100*state.i/state.questions.length}%"></i></div><div class="question">${item.q}</div><div class="answers">${item.a.map((x,i)=>`<button class="answer" data-answer="${i}" type="button">${x}</button>`).join("")}</div><div class="feedback" id="qFeedback" aria-live="polite"></div><div class="qactions"><span class="score">Every question is a chance to learn.</span><button class="btn btn-main hide" id="nextQ" type="button">Next question →</button></div>`;
+      const photoKey=(isExam?examPhotoKeys:quizPhotoKeys)[state.i];$("#qFeedback").insertAdjacentHTML("beforebegin",photoHTML(photoKey,"photo-game"));
+      $$("#"+box.id+" .answer").forEach(b=>b.onclick=()=>{if(state.answered)return;state.answered=true;const chosen=Number(b.dataset.answer),ok=chosen===item.c;box.querySelectorAll(".answer").forEach((a,i)=>{a.disabled=true;if(i===item.c)a.classList.add("correct")});if(!ok)b.classList.add("wrong");const f=$("#qFeedback");f.textContent=ok?"Yes! That's right - keep growing!":"Not quite. The green answer is right. Try to remember it for next time.";f.className="feedback "+(ok?"good":"bad");if(ok){state.score++;savePoints(10)}$("#nextQ").classList.remove("hide")});$("#nextQ").onclick=()=>{state.i++;state.answered=false;renderQuiz(which)};
+    }
+    const pairs=[{l:"Roots",r:"C. Absorb water and anchor the plant"},{l:"Stem",r:"A. Holds up the plant and carries raw sap"},{l:"Leaves",r:"E. Make food using sunlight"},{l:"Stamens",r:"B. Produce pollen"},{l:"Ovary",r:"D. Becomes a fruit with seeds"}];
+    function renderMatch(){const left=[...pairs].sort(()=>Math.random()-.5),right=[...pairs].sort(()=>Math.random()-.5);$("#matchLeft").innerHTML=left.map(p=>`<button class="match-btn" data-side="l" data-id="${pairs.indexOf(p)}">${p.l}</button>`).join("");$("#matchRight").innerHTML=right.map(p=>`<button class="match-btn" data-side="r" data-id="${pairs.indexOf(p)}">${p.r}</button>`).join("");matched=new Set();matchChoice=null;$("#matchFeedback").textContent="";$$('.match-btn').forEach(b=>b.onclick=()=>selectMatch(b));updateStats()}
+    function selectMatch(btn){if(btn.classList.contains("matched"))return;if(btn.dataset.side==="l"){if(matchChoice)matchChoice.classList.remove("selected");matchChoice=btn;btn.classList.add("selected");return}if(!matchChoice){$("#matchFeedback").textContent="Choose a plant part first.";return}const a=matchChoice,b=btn;if(a.dataset.id===b.dataset.id){a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matched.add(a.dataset.id);matchChoice=null;savePoints(10);$("#matchFeedback").textContent=matched.size===pairs.length?"All pairs matched! Excellent plant detective work!":"Correct match! Find the next pair.";if(matched.size===pairs.length){localStorage.setItem("plantQuestMatch","yes");updateStats()}}else{b.classList.add("miss");$("#matchFeedback").textContent="Not that pair — think about what each part does.";setTimeout(()=>b.classList.remove("miss"),500)}}
+    $("#matchReset").onclick=renderMatch;renderMatch();$("#photoBank").innerHTML=["roots","stem","leaves","flower","fruit","moss"].map(key=>photoHTML(key)).join("");
+    $("#sapPhotos").innerHTML=photoHTML("roots")+photoHTML("leaves");
+    const steps=["Roots absorb water and mineral salts from the soil.","Water and mineral salts make raw sap.","Raw sap travels up the stem to the leaves.","Leaves use sunlight and carbon dioxide to make food.","The plant releases oxygen into the air."];
+    let stepOrder=[...steps].sort(()=>Math.random()-.5);
+    function renderSteps(){const el=$("#sequence");el.innerHTML=stepOrder.map((s,i)=>`<div class="step"><span class="step-num">${i+1}</span><span>${s}</span><span class="step-controls"><button class="move" data-move="-1" data-index="${i}" aria-label="Move up">↑</button><button class="move" data-move="1" data-index="${i}" aria-label="Move down">↓</button></span></div>`).join("");$$('#sequence .move').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.index),j=i+Number(b.dataset.move);if(j<0||j>=stepOrder.length)return;[stepOrder[i],stepOrder[j]]=[stepOrder[j],stepOrder[i]];renderSteps()})}
+    $("#mixSequence").onclick=()=>{stepOrder=[...steps].sort(()=>Math.random()-.5);$("#seqFeedback").textContent="Steps mixed. Put the journey in order.";localStorage.removeItem("plantQuestSap");renderSteps();updateStats()};$("#checkSequence").onclick=()=>{const ok=stepOrder.every((x,i)=>x===steps[i]);$("#seqFeedback").textContent=ok?"Perfect journey! The plant's food-making story makes sense.":"Almost! Start underground, travel up the stem, then finish in the leaves.";$("#seqFeedback").className="feedback "+(ok?"good":"bad");if(ok&&localStorage.getItem("plantQuestSap")!=="yes"){savePoints(30);localStorage.setItem("plantQuestSap","yes");updateStats()}};renderSteps();
+    const whoItems=[
+      {q:"I take in water and mineral salts from the soil. I am the...",a:"roots"},
+      {q:"I am the male part of a flower and I produce pollen. I am the...",a:"stamens"},
+      {q:"I am a group of coloured petals. I am the...",a:"corolla"},
+      {q:"I am the process that makes food in the leaves. I am...",a:"photosynthesis"},
+      {q:"I grow from the ovary and I have seeds inside. I am a...",a:"fruit"},
+      {q:"I am small and simple, I live in damp places and I have no seeds. I am a...",a:"moss"}
+    ];
+    const oddRows=[
+      {words:["roots","stem","leaves","pollen"],odd:"pollen",why:"Pollen is not one of the plant parts roots, stem and leaves."},
+      {words:["thin","green","hard","flexible"],odd:"hard",why:"Herbaceous stems are thin, green and flexible. Woody stems are thick and hard."},
+      {words:["mosses","ferns","conifers"],odd:"conifers",why:"Conifers have seeds. Mosses and ferns do not have seeds."},
+      {words:["water","mineral salts","raw sap","oxygen"],odd:"oxygen",why:"Raw sap is water and mineral salts. Plants release oxygen when they make food."}
+    ];
+    const quickItems=[
+      {q:"What is the difference between a herbaceous stem and a woody stem?",a:"A herbaceous stem is thin, flexible and green; a woody stem is thick and hard.",need:["thin","flexible","green","thick","hard"]},
+      {q:"What are the two parts of a leaf?",a:"The two parts of a leaf are the blade and the petiole.",need:["blade","petiole"]},
+      {q:"How do mosses absorb water?",a:"Mosses absorb water through their whole surface.",need:["whole","surface"]},
+      {q:"Which are the two groups of plants with seeds?",a:"The two groups of plants with seeds are flowering plants and conifers.",need:["flowering plants","conifers"]},
+      {q:"What do plants release when they make food?",a:"Plants release oxygen when they make food.",need:["oxygen"]}
+    ];
+    const wordItems=[
+      {scramble:"ootrs",clue:"raíz",a:"roots"},
+      {scramble:"tmse",clue:"tallo",a:"stem"},
+      {scramble:"aelf",clue:"hoja",a:"leaf"},
+      {scramble:"rowelf",clue:"flor",a:"flower"},
+      {scramble:"edse",clue:"semilla",a:"seed"},
+      {scramble:"tifur",clue:"fruto",a:"fruit"}
+    ];
+    const flowerLabels=["stamens","pistil","petals","sepals"];
+    const cleanAnswer=s=>s.toLowerCase().trim().replace(/[.,!?;:]/g,"").replace(/\s+/g," ");
+    const completedKey=key=>"plantQuestActivity_"+key;
+    function awardActivity(key,pointsAwarded,message){if(localStorage.getItem(completedKey(key))!=="yes"){localStorage.setItem(completedKey(key),"yes");savePoints(pointsAwarded)}$(message).textContent="Excellent! All answers are correct.";$(message).className="feedback good";updateStats()}
+    function checkWho(){let total=0;whoItems.forEach((x,i)=>{const ok=cleanAnswer($("#who"+i).value)===x.a;const f=$("#whoFeedback"+i);f.textContent=ok?"Correct!":("Try again. Answer: "+x.a);f.className="feedback "+(ok?"good":"bad");if(ok)total++});if(total===whoItems.length)awardActivity("who",60,"#whoSummary");else{$("#whoSummary").textContent=total+" of "+whoItems.length+" correct. Check the clues and try again.";$("#whoSummary").className="feedback"}}
+    $("#whoList").innerHTML=whoItems.map((x,i)=>'<div class="exercise-row"><label for="who'+i+'">'+(i+1)+'. '+x.q+'</label><input id="who'+i+'" autocomplete="off" aria-label="Answer '+(i+1)+'"><p class="feedback" id="whoFeedback'+i+'" aria-live="polite"></p></div>').join("");
+    $("#checkWho").onclick=checkWho;
+    $("#oddList").innerHTML=oddRows.map((x,i)=>'<div class="odd-row" data-odd-row="'+i+'"><b>'+(i+1)+'.</b><div class="odd-choices">'+x.words.map(w=>'<button class="odd-choice" type="button" data-row="'+i+'" data-word="'+w+'" aria-pressed="false">'+w+'</button>').join("")+'</div><p class="feedback" id="oddFeedback'+i+'" aria-live="polite"></p></div>').join("");
+    $$(".odd-choice").forEach(b=>b.onclick=()=>{$$('.odd-choice[data-row="'+b.dataset.row+'"]').forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false")});b.classList.add("selected");b.setAttribute("aria-pressed","true")});
+    $("#checkOdd").onclick=()=>{let total=0;oddRows.forEach((x,i)=>{const selected=$('.odd-choice[data-row="'+i+'"].selected');const ok=selected&&selected.dataset.word===x.odd;const f=$("#oddFeedback"+i);f.textContent=ok?("Correct! "+x.why):("Try again. "+x.why);f.className="feedback "+(ok?"good":"bad");if(ok)total++});if(total===oddRows.length)awardActivity("odd",40,"#oddSummary");else{$("#oddSummary").textContent=total+" of "+oddRows.length+" correct. Look at what the words in each row have in common.";$("#oddSummary").className="feedback"}};
+    $("#quickList").innerHTML=quickItems.map((x,i)=>'<div class="exercise-row"><label for="quick'+i+'">'+(i+1)+'. '+x.q+'</label><input id="quick'+i+'" autocomplete="off" aria-label="Short answer '+(i+1)+'"><p class="feedback" id="quickFeedback'+i+'" aria-live="polite"></p></div>').join("");
+    $("#checkQuick").onclick=()=>{let total=0;quickItems.forEach((x,i)=>{const text=cleanAnswer($("#quick"+i).value);const ok=x.need.every(w=>text.includes(w));const f=$("#quickFeedback"+i);f.textContent=ok?("Correct! "+x.a):("Try again. "+x.a);f.className="feedback "+(ok?"good":"bad");if(ok)total++});if(total===quickItems.length)awardActivity("quick",50,"#quickSummary");else{$("#quickSummary").textContent=total+" of "+quickItems.length+" correct. Add the key words from the revision notes.";$("#quickSummary").className="feedback"}};
+    $("#wordsList").innerHTML=wordItems.map((x,i)=>'<div class="exercise-row"><label for="word'+i+'">'+(i+1)+'. <span class="word-chip">'+x.scramble+'</span> ('+x.clue+') →</label><input id="word'+i+'" autocomplete="off" aria-label="Unscrambled word '+(i+1)+'"><p class="feedback" id="wordFeedback'+i+'" aria-live="polite"></p></div>').join("");
+    $("#checkWords").onclick=()=>{let total=0;wordItems.forEach((x,i)=>{const ok=cleanAnswer($("#word"+i).value)===x.a;const f=$("#wordFeedback"+i);f.textContent=ok?"Correct!":("Try again. Answer: "+x.a);f.className="feedback "+(ok?"good":"bad");if(ok)total++});if(total===wordItems.length)awardActivity("words",60,"#wordsSummary");else{$("#wordsSummary").textContent=total+" of "+wordItems.length+" correct. Rearrange the letters and try again.";$("#wordsSummary").className="feedback"}};
+    $("#flowerList").innerHTML=flowerLabels.map((x,i)=>'<div class="exercise-row"><label for="flowerLabel'+i+'">Part '+(i+1)+'</label><select id="flowerLabel'+i+'"><option value="">Choose a label</option>'+flowerLabels.map(v=>'<option value="'+v+'">'+v+'</option>').join("")+'</select><p class="feedback" id="flowerFeedback'+i+'" aria-live="polite"></p></div>').join("");
+    $("#checkFlower").onclick=()=>{let total=0;flowerLabels.forEach((x,i)=>{const ok=$("#flowerLabel"+i).value===x;const f=$("#flowerFeedback"+i);f.textContent=ok?"Correct!":("Try again. Part "+(i+1)+" is "+x+".");f.className="feedback "+(ok?"good":"bad");if(ok)total++});if(total===flowerLabels.length)awardActivity("flower",40,"#flowerSummary");else{$("#flowerSummary").textContent=total+" of "+flowerLabels.length+" labels correct. Check the arrows and try again.";$("#flowerSummary").className="feedback"}};
+    $("#quizExamplePhoto").innerHTML=photoHTML("roots","example-visual");
+    $("#matchExamplePhoto").innerHTML=photoHTML("flower","example-visual");
+    $("#whoExamplePhoto").innerHTML=photoHTML("stem","example-visual");
+    $("#oddExamplePhoto").innerHTML=photoHTML("flower","example-visual");
+    $("#quickExamplePhoto").innerHTML=photoHTML("flower","example-visual");
+    $("#wordsExamplePhoto").innerHTML=photoHTML("stem","example-visual");
+    $("#flowerExamplePhoto").innerHTML=photoHTML("leaves","example-visual");
+
+    // Completing a learning visit updates the progress bar; the lesson itself stays available for review.
+    $(".tab[data-screen='learn']").addEventListener("click",()=>{learned=true;localStorage.setItem("plantQuestLearned","yes");updateStats()});
+    if(localStorage.getItem("plantQuestLearned")==="yes")learned=true;updateStats();
+  </script>
+</body>
+</html>
 
